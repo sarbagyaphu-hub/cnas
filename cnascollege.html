@@ -4,1756 +4,1542 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CNAS | College of National Academic Square</title>
-  <meta name="description" content="College of National Academic Square (CNAS) – High School and Bachelor's programs under NEB and Tribhuvan University with a modern, professional campus website." />
+  <meta name="description" content="CNAS - College of National Academic Square. Premium college website for high school and bachelor programs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --orange: #f58220;
-      --orange-dark: #d86b08;
-      --blue: #0f5da8;
-      --blue-deep: #0b3761;
-      --white: #ffffff;
-      --light: #f4f9ff;
-      --text: #17314c;
-      --muted: #5f748a;
-      --card: rgba(255,255,255,0.88);
-      --glass: rgba(255,255,255,0.14);
-      --border: rgba(15,93,168,0.14);
-      --shadow: 0 18px 45px rgba(12, 41, 72, 0.12);
-      --radius: 24px;
-      --max: 1240px;
+    :root{
+      --orange:#ff8a00;
+      --orange-2:#ffb347;
+      --blue:#0f5fff;
+      --blue-2:#5ea2ff;
+      --navy:#07152f;
+      --navy-2:#0b1f47;
+      --navy-3:#132d63;
+      --white:#ffffff;
+      --text:#eaf2ff;
+      --muted:#b8c8e6;
+      --soft:#94a8cf;
+      --line:rgba(255,255,255,.12);
+      --glass:rgba(255,255,255,.08);
+      --glass-2:rgba(255,255,255,.05);
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --shadow-lg:0 30px 90px rgba(0,0,0,.45);
+      --radius:26px;
+      --radius-sm:18px;
+      --grad:linear-gradient(135deg,var(--orange) 0%, var(--blue) 60%, #7ac3ff 100%);
+      --grad-dark:linear-gradient(135deg,#07142d 0%, #0d2550 58%, #133778 100%);
+      --grad-card:linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(245,130,32,0.17), transparent 36%),
-        radial-gradient(circle at top right, rgba(15,93,168,0.18), transparent 32%),
-        linear-gradient(180deg, #f8fbff 0%, #f3f8ff 32%, #ffffff 100%);
-      color: var(--text);
-      overflow-x: hidden;
+        radial-gradient(circle at 10% 10%, rgba(255,138,0,.16), transparent 18%),
+        radial-gradient(circle at 90% 20%, rgba(15,95,255,.18), transparent 22%),
+        radial-gradient(circle at 20% 90%, rgba(94,162,255,.10), transparent 18%),
+        linear-gradient(180deg,#041024 0%, #07152f 35%, #081a3f 100%);
+      color:var(--text);
+      overflow-x:hidden;
     }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    section{padding:90px 5vw}
+    .container{width:min(1280px,100%);margin:auto}
+    .reveal{opacity:0;transform:translateY(34px);transition:.8s ease}
+    .reveal.active{opacity:1;transform:translateY(0)}
 
-    ::selection { background: var(--orange); color: #fff; }
-
-    .noise,
-    .orb,
-    .grid-lines,
-    .particles,
-    .hero-glow,
-    .hero-ring {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-    }
-
-    .noise {
-      opacity: 0.03;
-      background-image:
-        radial-gradient(#000 0.6px, transparent 0.6px),
-        radial-gradient(#000 0.6px, transparent 0.6px);
-      background-position: 0 0, 14px 14px;
-      background-size: 28px 28px;
-    }
-
-    .grid-lines {
-      background-image:
-        linear-gradient(rgba(15,93,168,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15,93,168,0.06) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 75%);
-    }
-
-    .orb::before,
-    .orb::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(30px);
-      animation: float 14s ease-in-out infinite;
-    }
-
-    .orb::before {
-      width: 320px;
-      height: 320px;
-      left: -90px;
-      top: 160px;
-      background: rgba(245,130,32,0.18);
-    }
-
-    .orb::after {
-      width: 400px;
-      height: 400px;
-      right: -120px;
-      top: 90px;
-      background: rgba(15,93,168,0.18);
-      animation-delay: -4s;
-    }
-
-    .particles span {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, rgba(245,130,32,0.5), rgba(15,93,168,0.18));
-      animation: particleMove linear infinite;
-      opacity: 0.35;
-    }
-
-    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
-    .section { padding: 92px 0; position: relative; }
-
-    .welcome-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: grid;
-      place-items: center;
+    /* welcome */
+    #welcomeScreen{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
       background:
-        radial-gradient(circle at center, rgba(255,255,255,0.14), transparent 26%),
-        linear-gradient(145deg, #0b2f54 0%, #0e4f8f 42%, #f58220 100%);
-      overflow: hidden;
-      transition: opacity 1s ease, visibility 1s ease;
-    }
-
-    .welcome-screen.hidden { opacity: 0; visibility: hidden; }
-
-    .welcome-screen::before,
-    .welcome-screen::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.18);
-      animation: pulseRing 3s linear infinite;
-    }
-
-    .welcome-screen::before { width: 240px; height: 240px; }
-    .welcome-screen::after { width: 420px; height: 420px; animation-delay: 0.9s; }
-
-    .welcome-content {
-      text-align: center;
-      color: white;
-      padding: 20px;
-      max-width: 900px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .welcome-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      backdrop-filter: blur(12px);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      font-size: 12px;
-      animation: fadeUp 0.9s ease both;
-    }
-
-    .welcome-title {
-      margin: 18px 0 10px;
-      font-size: clamp(2.4rem, 8vw, 5.5rem);
-      line-height: 1;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      animation: zoomSoft 1s ease both 0.15s;
-    }
-
-    .welcome-title span { color: #ffe7c7; }
-
-    .welcome-sub {
-      margin: 0 auto 22px;
-      max-width: 720px;
-      font-size: clamp(1rem, 2.4vw, 1.28rem);
-      line-height: 1.8;
-      opacity: 0.92;
-      animation: fadeUp 1s ease both 0.4s;
-    }
-
-    .loading-bar {
-      width: min(380px, 76vw);
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.18);
-      overflow: hidden;
-      margin: 0 auto;
-      backdrop-filter: blur(8px);
-    }
-
-    .loading-bar span {
-      display: block;
-      height: 100%;
-      width: 0;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #fff, #ffd4a3 40%, #fff 80%);
-      animation: loadProgress 2.9s ease forwards 0.4s;
-      box-shadow: 0 0 25px rgba(255,255,255,0.7);
-    }
-
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      padding-top: 16px;
-      transition: padding .35s ease;
-    }
-
-    .navbar {
-      width: min(var(--max), calc(100% - 20px));
-      margin: 0 auto;
-      padding: 14px 18px;
-      border-radius: 22px;
-      background: rgba(255,255,255,0.78);
-      border: 1px solid rgba(255,255,255,0.7);
-      box-shadow: 0 20px 40px rgba(8,43,79,0.08);
-      backdrop-filter: blur(18px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
-    .brand-mark {
-      width: 54px; height: 54px; border-radius: 18px;
-      background: linear-gradient(135deg, var(--orange), #ffb347 45%, var(--blue));
-      position: relative; overflow: hidden; box-shadow: var(--shadow);
-      display: grid; place-items: center; flex: 0 0 auto;
-    }
-    .brand-mark::before {
-      content: ""; position: absolute; inset: 6px; border-radius: 14px;
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.24);
-    }
-    .brand-mark span {
-      position: relative; color: white; font-weight: 900; font-size: 20px; letter-spacing: 0.05em;
-    }
-    .brand-text h1 {
-      margin: 0; font-size: 1rem; line-height: 1.1; letter-spacing: -0.02em;
-    }
-    .brand-text p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
-
-    .nav-links {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      align-items: center; justify-content: center;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 10px 14px;
-      border-radius: 999px;
-      transition: 0.25s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      background: linear-gradient(135deg, rgba(245,130,32,0.14), rgba(15,93,168,0.12));
-      color: var(--blue-deep);
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: linear-gradient(135deg, var(--orange), var(--blue));
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      box-shadow: 0 16px 30px rgba(15,93,168,0.18);
-      white-space: nowrap;
-    }
-
-    .menu-btn {
-      display: none;
-      border: 0;
-      background: linear-gradient(135deg, var(--orange), var(--blue));
-      color: #fff;
-      border-radius: 14px;
-      width: 48px;
-      height: 48px;
-      font-size: 20px;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-
-    .hero {
-      padding: 44px 0 60px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 34px;
-      align-items: center;
-      min-height: 85vh;
-    }
-
-    .hero-copy { position: relative; z-index: 2; }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.76);
-      border: 1px solid rgba(255,255,255,0.7);
-      box-shadow: 0 8px 20px rgba(15,93,168,0.08);
-      color: var(--blue-deep);
-      font-weight: 800;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
-
-    .hero h2 {
-      margin: 18px 0 16px;
-      font-size: clamp(2.75rem, 5vw, 5.55rem);
-      line-height: 0.96;
-      letter-spacing: -0.05em;
-      font-weight: 900;
-    }
-
-    .hero h2 .grad {
-      background: linear-gradient(135deg, var(--orange) 0%, #ffaf54 24%, var(--blue) 70%, var(--blue-deep) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      line-height: 1.9;
-      color: var(--muted);
-      max-width: 720px;
-      margin: 0 0 26px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      border-radius: 999px;
-      padding: 14px 22px;
-      font-weight: 800;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(135deg, var(--orange), var(--blue)); color: #fff; box-shadow: 0 18px 30px rgba(15,93,168,0.16); }
-    .btn-secondary { background: rgba(255,255,255,0.86); color: var(--blue-deep); border: 1px solid rgba(15,93,168,0.12); }
-
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .metric {
-      background: rgba(255,255,255,0.74);
-      border: 1px solid rgba(255,255,255,0.7);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 12px 25px rgba(15,93,168,0.08);
-      backdrop-filter: blur(16px);
-    }
-
-    .metric strong {
-      display: block;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      color: var(--blue-deep);
-      letter-spacing: -0.04em;
-    }
-
-    .metric span { color: var(--muted); font-weight: 600; }
-
-    .hero-visual { position: relative; min-height: 650px; }
-
-    .glass-card {
-      position: absolute;
-      border-radius: 30px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.76));
-      border: 1px solid rgba(255,255,255,0.86);
-      box-shadow: 0 25px 60px rgba(11,55,97,0.12);
-      backdrop-filter: blur(16px);
-      overflow: hidden;
-    }
-
-    .main-campus-card {
-      inset: 18px 8px 90px 58px;
-      padding: 24px;
-      transform: rotate(-3deg);
-    }
-
-    .main-campus-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(245,130,32,0.2), transparent 36%),
-        radial-gradient(circle at 80% 20%, rgba(15,93,168,0.18), transparent 30%),
-        linear-gradient(180deg, rgba(255,255,255,0.75), rgba(241,247,255,0.82));
-      z-index: 0;
-    }
-
-    .campus-top,
-    .campus-bottom,
-    .floating-mini,
-    .corner-note,
-    .ticker,
-    .course-pill { position: relative; z-index: 1; }
-
-    .campus-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .campus-id {
-      display: flex; align-items: center; gap: 12px;
-    }
-
-    .campus-id .small-mark {
-      width: 46px; height: 46px; border-radius: 15px;
-      background: linear-gradient(135deg, var(--orange), var(--blue));
-      color: white; display: grid; place-items: center; font-weight: 900;
-      box-shadow: var(--shadow);
-    }
-
-    .campus-id h3 { margin: 0; font-size: 1.1rem; }
-    .campus-id p { margin: 4px 0 0; color: var(--muted); font-size: 0.86rem; }
-
-    .status-chip {
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.82);
-      color: var(--blue-deep);
-      border: 1px solid rgba(15,93,168,0.1);
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .campus-illustration {
-      height: 290px;
-      border-radius: 28px;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(180deg, #eff8ff 0%, #d7ebff 42%, #f8f3eb 42.5%, #f8f3eb 100%);
-      border: 1px solid rgba(15,93,168,0.08);
-    }
-
-    .sun {
-      position: absolute;
-      width: 96px; height: 96px;
-      right: 30px; top: 28px;
-      background: radial-gradient(circle, #fff6d1 10%, #ffd89d 46%, rgba(255,216,157,0.1) 70%);
-      border-radius: 50%;
-      box-shadow: 0 0 55px rgba(255,208,143,0.9);
-      animation: float 8s ease-in-out infinite;
-    }
-
-    .mountain, .building, .tree, .path {
-      position: absolute;
-    }
-
-    .mountain.one {
-      bottom: 98px; left: -10px; width: 65%; height: 150px;
-      clip-path: polygon(0 100%, 30% 40%, 44% 62%, 56% 30%, 73% 73%, 100% 100%);
-      background: linear-gradient(180deg, #70a7d7, #3e6b99);
-    }
-
-    .mountain.two {
-      bottom: 98px; right: -10px; width: 58%; height: 138px;
-      clip-path: polygon(0 100%, 24% 52%, 43% 24%, 62% 62%, 84% 30%, 100% 100%);
-      background: linear-gradient(180deg, #8ec0ea, #507ca8);
-    }
-
-    .building {
-      left: 50%; transform: translateX(-50%); bottom: 66px;
-      width: 72%; height: 128px;
-      border-radius: 26px 26px 12px 12px;
-      background: linear-gradient(180deg, #ffffff 0%, #dfeeff 85%);
-      border: 2px solid rgba(15,93,168,0.08);
-      box-shadow: 0 12px 24px rgba(15,93,168,0.08);
-    }
-
-    .building::before {
-      content: "";
-      position: absolute;
-      inset: 18px;
-      border-radius: 18px;
-      background:
-        repeating-linear-gradient(90deg, rgba(15,93,168,0.1) 0 12px, transparent 12px 46px),
-        linear-gradient(180deg, transparent 0 74%, rgba(245,130,32,0.8) 74% 84%, transparent 84%);
-    }
-
-    .building::after {
-      content: "CNAS";
-      position: absolute;
-      top: 14px; left: 50%; transform: translateX(-50%);
-      color: var(--blue-deep);
-      font-weight: 900;
-      letter-spacing: 0.2em;
-      font-size: 1rem;
-    }
-
-    .path {
-      bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 120px; height: 90px;
-      background: linear-gradient(180deg, rgba(245,130,32,0.32), rgba(245,130,32,0.5));
-      clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
-      border-radius: 10px;
-    }
-
-    .tree {
-      width: 18px; height: 70px; bottom: 62px; background: #8a5a2a; border-radius: 8px;
-    }
-    .tree::before {
-      content: ""; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-      width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(180deg, #1d935e, #0d6a44);
-    }
-    .tree.left { left: 48px; }
-    .tree.right { right: 52px; }
-
-    .campus-bottom {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .ticker, .corner-note, .floating-mini {
-      background: rgba(255,255,255,0.82);
-      border: 1px solid rgba(15,93,168,0.08);
-      box-shadow: 0 12px 26px rgba(11,55,97,0.08);
-    }
-
-    .ticker {
-      border-radius: 22px;
-      padding: 16px 18px;
-      overflow: hidden;
-    }
-
-    .ticker-track {
-      display: flex;
-      gap: 14px;
-      animation: ticker 18s linear infinite;
-      white-space: nowrap;
-      font-weight: 700;
-      color: var(--blue-deep);
-    }
-
-    .course-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, rgba(245,130,32,0.15), rgba(15,93,168,0.12));
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(15,93,168,0.08);
-    }
-
-    .corner-note {
-      border-radius: 22px;
-      padding: 18px;
-    }
-
-    .corner-note h4,
-    .floating-mini h4 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-    }
-
-    .corner-note p,
-    .floating-mini p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.8;
-      font-size: 0.92rem;
-    }
-
-    .floating-mini {
-      top: 0;
-      right: 0;
-      width: 240px;
-      padding: 18px;
-      border-radius: 24px;
-      transform: translate(12px, 18px) rotate(7deg);
-      animation: float 7.5s ease-in-out infinite;
-    }
-
-    .floating-mini .bar {
-      height: 9px; border-radius: 999px; overflow: hidden; margin-top: 12px;
-      background: rgba(15,93,168,0.08);
-    }
-    .floating-mini .bar span {
-      display: block; height: 100%; width: 78%; border-radius: inherit;
-      background: linear-gradient(90deg, var(--orange), var(--blue));
-    }
-
-    .mini-tag {
-      display: inline-block; padding: 6px 10px; margin-top: 12px; border-radius: 999px;
-      background: rgba(245,130,32,0.12); color: var(--orange-dark); font-size: 0.8rem; font-weight: 800;
-    }
-
-    .section-head {
-      max-width: 760px;
-      margin-bottom: 34px;
-    }
-
-    .section-head .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--blue-deep);
-      background: rgba(255,255,255,0.85);
-      border: 1px solid rgba(15,93,168,0.12);
-      margin-bottom: 18px;
-    }
-
-    .section-head h3 {
-      margin: 0 0 14px;
-      font-size: clamp(2rem, 4vw, 3.35rem);
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-    }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.9;
-      font-size: 1.02rem;
-    }
-
-    .feature-grid,
-    .program-grid,
-    .message-grid,
-    .faculty-grid,
-    .life-grid,
-    .cta-grid,
-    .footer-grid {
-      display: grid;
-      gap: 20px;
-    }
-
-    .feature-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
-    .program-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .message-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .faculty-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
-    .life-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
-    .cta-grid { grid-template-columns: 1.2fr 0.8fr; }
-    .footer-grid { grid-template-columns: 1.2fr 0.8fr 0.8fr 0.8fr; }
-
-    .card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.78));
-      border: 1px solid rgba(255,255,255,0.86);
-      border-radius: 28px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
-      position: relative;
-      overflow: hidden;
-      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(140deg, rgba(245,130,32,0.08), rgba(15,93,168,0.06), transparent 60%);
-      opacity: 0;
-      transition: opacity .35s ease;
-    }
-
-    .card:hover { transform: translateY(-8px); box-shadow: 0 30px 65px rgba(11,55,97,0.15); border-color: rgba(15,93,168,0.18); }
-    .card:hover::before { opacity: 1; }
-
-    .icon {
-      width: 60px; height: 60px;
-      border-radius: 20px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, rgba(245,130,32,0.15), rgba(15,93,168,0.12));
-      color: var(--blue-deep);
-      font-size: 28px;
-      margin-bottom: 18px;
-      box-shadow: inset 0 0 0 1px rgba(15,93,168,0.08);
-      position: relative; z-index: 1;
-    }
-
-    .card h4 { margin: 0 0 10px; font-size: 1.18rem; position: relative; z-index: 1; }
-    .card p, .card li { color: var(--muted); line-height: 1.85; position: relative; z-index: 1; }
-
-    .program-card { padding: 0; }
-    .program-header {
-      padding: 24px 24px 18px;
-      border-bottom: 1px solid rgba(15,93,168,0.08);
-      display: flex; justify-content: space-between; gap: 14px; align-items: flex-start;
-    }
-
-    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .pill {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(245,130,32,0.14), rgba(15,93,168,0.12));
-      color: var(--blue-deep);
-      font-size: 0.82rem;
-      font-weight: 800;
-      border: 1px solid rgba(15,93,168,0.08);
-    }
-
-    .program-body { padding: 20px 24px 24px; }
-    .program-body ul { padding-left: 18px; margin: 0 0 16px; }
-    .program-body li { margin-bottom: 8px; }
-
-    .accordion {
-      display: grid;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .acc-item {
-      border-radius: 18px;
-      border: 1px solid rgba(15,93,168,0.08);
-      background: rgba(255,255,255,0.7);
-      overflow: hidden;
-    }
-
-    .acc-btn {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      padding: 16px 18px;
-      font: inherit;
-      font-weight: 800;
-      color: var(--text);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .acc-btn span:last-child {
-      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-      background: linear-gradient(135deg, rgba(245,130,32,0.15), rgba(15,93,168,0.12));
-      color: var(--blue-deep); font-weight: 900;
-      flex: 0 0 auto;
-    }
-
-    .acc-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease;
-      padding: 0 18px;
-    }
-
-    .acc-content p { margin: 0 0 18px; }
-    .acc-item.active .acc-content { max-height: 260px; }
-
-    .message-card {
-      min-height: 100%;
-      display: flex; flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .message-quote {
-      font-size: 1.05rem;
-      line-height: 1.95;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .message-sign {
-      display: flex; align-items: center; gap: 14px; margin-top: 8px;
-    }
-
-    .avatar {
-      width: 58px; height: 58px; border-radius: 18px;
-      display: grid; place-items: center;
-      font-weight: 900; color: white;
-      background: linear-gradient(135deg, var(--orange), var(--blue));
-      box-shadow: var(--shadow);
-      flex: 0 0 auto;
-    }
-
-    .message-sign strong { display: block; }
-    .message-sign span { color: var(--muted); font-size: 0.92rem; }
-
-    .timeline {
-      display: grid; gap: 14px;
-      margin-top: 20px;
-    }
-
-    .timeline .step {
-      display: grid; grid-template-columns: 54px 1fr; gap: 16px; align-items: start;
-      padding: 16px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.74);
-      border: 1px solid rgba(15,93,168,0.08);
-    }
-
-    .step .num {
-      width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--orange), var(--blue)); color: #fff; font-weight: 900;
-      box-shadow: var(--shadow);
-    }
-
-    .highlight-banner {
-      margin-top: 28px;
-      padding: 22px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, rgba(245,130,32,0.15), rgba(15,93,168,0.12));
-      border: 1px solid rgba(15,93,168,0.08);
-      display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
-    }
-
-    .highlight-banner h4 { margin: 0 0 8px; font-size: 1.2rem; }
-    .highlight-banner p { margin: 0; color: var(--muted); }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 20px;
-      margin-top: 28px;
-    }
-
-    .gallery-main,
-    .gallery-stack > div {
-      position: relative;
-      min-height: 230px;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.75);
-    }
-
-    .gallery-main {
-      background:
-        linear-gradient(140deg, rgba(10,50,89,0.78), rgba(15,93,168,0.64)),
-        linear-gradient(180deg, #8fc8ff, #ddeeff 42%, #f7ebde 42%, #f7ebde);
-      padding: 28px;
-      display: flex; align-items: end;
-    }
-
-    .gallery-main .overlay,
-    .gallery-stack .overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 20%, rgba(7,28,49,0.68));
-    }
-
-    .gallery-main .text,
-    .gallery-stack .text {
-      position: relative; z-index: 1; color: #fff;
-    }
-
-    .gallery-main h4,
-    .gallery-stack h4 { margin: 0 0 8px; font-size: 1.4rem; }
-    .gallery-main p,
-    .gallery-stack p { margin: 0; color: rgba(255,255,255,0.9); }
-
-    .gallery-stack { display: grid; gap: 20px; }
-    .gallery-stack .one {
-      background: linear-gradient(145deg, rgba(245,130,32,0.92), rgba(15,93,168,0.72));
-      padding: 26px; display: flex; align-items: end;
-    }
-    .gallery-stack .two {
-      background: linear-gradient(145deg, rgba(15,93,168,0.9), rgba(255,255,255,0.25)), linear-gradient(180deg, #eef7ff, #d9ebff);
-      padding: 26px; display: flex; align-items: end;
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0,1fr));
-      gap: 20px;
-      margin-top: 30px;
-    }
-
-    .stats-strip .stat {
-      text-align: center;
-      padding: 22px 16px;
-      border-radius: 24px;
-      background: rgba(255,255,255,0.78);
-      border: 1px solid rgba(15,93,168,0.08);
-      box-shadow: var(--shadow);
-    }
-
-    .stats-strip strong {
-      display: block; font-size: clamp(2rem, 4vw, 3rem); color: var(--blue-deep); letter-spacing: -0.05em;
-    }
-
-    .stats-strip span { color: var(--muted); font-weight: 700; }
-
-    .cta-section {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-box {
-      background: linear-gradient(135deg, #0e4a84 0%, #0f5da8 46%, #f58220 120%);
-      border-radius: 36px;
-      padding: 32px;
-      color: white;
-      box-shadow: 0 28px 70px rgba(11,55,97,0.24);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-box::before,
-    .cta-box::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.08);
-      filter: blur(4px);
-    }
-
-    .cta-box::before { width: 280px; height: 280px; right: -70px; top: -100px; }
-    .cta-box::after { width: 200px; height: 200px; left: -60px; bottom: -70px; }
-
-    .cta-box h3 { margin: 0 0 14px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.02; }
-    .cta-box p { margin: 0; line-height: 1.9; color: rgba(255,255,255,0.9); }
-
-    .cta-panel {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 26px;
-      padding: 22px;
-      backdrop-filter: blur(12px);
-    }
-
-    .cta-panel h4 { margin: 0 0 12px; font-size: 1.1rem; }
-    .cta-list { margin: 0; padding-left: 18px; }
-    .cta-list li { margin-bottom: 10px; color: rgba(255,255,255,0.92); }
-
-    footer {
-      padding: 40px 0 26px;
-      background: linear-gradient(180deg, rgba(255,255,255,0), rgba(244,249,255,0.8));
-    }
-
-    .footer-box {
-      background: rgba(255,255,255,0.75);
-      border: 1px solid rgba(255,255,255,0.8);
-      border-radius: 30px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
-    }
-
-    .footer-brand p,
-    .footer-col p,
-    .footer-col li,
-    .footer-bottom { color: var(--muted); line-height: 1.85; }
-    .footer-col h4 { margin-top: 0; margin-bottom: 10px; }
-    .footer-col ul { list-style: none; padding: 0; margin: 0; }
-    .footer-col li { margin-bottom: 8px; }
-
-    .socials {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
-    }
-    .socials a {
-      text-decoration: none;
-      width: 42px; height: 42px; border-radius: 14px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, rgba(245,130,32,0.16), rgba(15,93,168,0.12));
-      color: var(--blue-deep); font-weight: 900;
-    }
-
-    .footer-bottom {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 0.95rem;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .7s ease, transform .7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes loadProgress {
-      from { width: 0; }
-      to { width: 100%; }
-    }
-    @keyframes pulseRing {
-      0% { transform: scale(0.85); opacity: 0.9; }
-      100% { transform: scale(1.35); opacity: 0; }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes zoomSoft {
-      from { opacity: 0; transform: scale(.92); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-14px); }
-    }
-    @keyframes ticker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    @keyframes particleMove {
-      from { transform: translateY(100vh) scale(.7); opacity: 0; }
-      10% { opacity: .35; }
-      to { transform: translateY(-20vh) scale(1.1); opacity: 0; }
-    }
-
-    @media (max-width: 1120px) {
-      .hero-grid,
-      .cta-grid,
-      .gallery,
-      .feature-grid,
-      .faculty-grid,
-      .life-grid,
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
+        radial-gradient(circle at center, rgba(255,255,255,.10), transparent 28%),
+        linear-gradient(135deg,#061127 0%, #0f2456 50%, #ff8a00 100%);
+      transition:.9s ease;
+    }
+    #welcomeScreen.hide{
+      opacity:0;
+      visibility:hidden;
+      transform:scale(1.03);
+    }
+    .welcome-ring{
+      width:160px;
+      height:160px;
+      border-radius:50%;
+      padding:10px;
+      background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.09));
+      box-shadow:0 0 0 12px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.35);
+      animation:float 4s ease-in-out infinite;
+      backdrop-filter:blur(10px);
+    }
+    .welcome-ring img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      border:4px solid rgba(255,255,255,.5);
+      background:#fff;
+    }
+    .welcome-title{
+      margin-top:24px;
+      font-size:clamp(2.3rem,4vw,4.4rem);
+      font-weight:900;
+      letter-spacing:.4px;
+    }
+    .welcome-sub{
+      margin-top:14px;
+      max-width:760px;
+      padding:0 20px;
+      text-align:center;
+      color:#e8f0ff;
+      line-height:1.9;
+      font-size:1rem;
+    }
+    .loader{
+      width:220px;
+      height:6px;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:28px;
+      background:rgba(255,255,255,.18);
+    }
+    .loader span{
+      display:block;
+      width:38%;
+      height:100%;
+      background:#fff;
+      border-radius:999px;
+      animation:load 2.2s ease-in-out infinite;
+    }
+
+    /* background glow */
+    .glow{
+      position:fixed;
+      z-index:-1;
+      border-radius:50%;
+      filter:blur(10px);
+      opacity:.28;
+    }
+    .glow1{width:280px;height:280px;background:#ff9b2f;top:8%;left:-80px}
+    .glow2{width:240px;height:240px;background:#2e83ff;right:-70px;top:36%}
+    .glow3{width:180px;height:180px;background:#8ec5ff;bottom:8%;left:14%}
+
+    /* nav */
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(16px);
+      background:rgba(4,12,30,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      width:min(1320px,100%);
+      margin:auto;
+      padding:15px 5vw;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:26px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+    .brand-logo{
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid rgba(255,255,255,.35);
+      box-shadow:0 14px 30px rgba(0,0,0,.28);
+      flex-shrink:0;
+    }
+    .brand-logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .brand-text h1{
+      font-size:1.08rem;
+      line-height:1.15;
+      color:#fff;
+    }
+    .brand-text p{
+      font-size:.82rem;
+      color:var(--soft);
+      margin-top:4px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:24px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    nav a{
+      font-size:.96rem;
+      font-weight:700;
+      color:#eaf2ff;
+      position:relative;
+    }
+    nav a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-7px;
+      width:0;
+      height:3px;
+      border-radius:999px;
+      background:var(--grad);
+      transition:.3s ease;
+    }
+    nav a:hover::after{width:100%}
+    .nav-btn{
+      padding:12px 18px;
+      border-radius:999px;
+      background:var(--grad);
+      color:#fff !important;
+      box-shadow:0 12px 30px rgba(15,95,255,.28);
+    }
+    .menu-toggle{
+      display:none;
+      border:none;
+      background:none;
+      color:#fff;
+      font-size:1.9rem;
+      cursor:pointer;
+    }
+
+    /* shared */
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      color:#dce9ff;
+      font-size:.9rem;
+      font-weight:800;
+      backdrop-filter:blur(12px);
+    }
+    .section-title{
+      text-align:center;
+      font-size:clamp(2rem,3vw,3.3rem);
+      font-weight:900;
+      color:#fff;
+      margin-bottom:16px;
+    }
+    .section-sub{
+      text-align:center;
+      max-width:920px;
+      margin:0 auto 46px;
+      color:var(--muted);
+      line-height:1.9;
+      font-size:1rem;
+    }
+    .glass{
+      background:var(--grad-card);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+      border-radius:var(--radius);
+    }
+
+    /* hero */
+    .hero{
+      min-height:96vh;
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      align-items:center;
+      gap:34px;
+      padding:74px 5vw 40px;
+    }
+    .hero-copy h2{
+      font-size:clamp(2.6rem,5vw,5.2rem);
+      line-height:1.02;
+      margin:20px 0 18px;
+      font-weight:900;
+      color:#fff;
+    }
+    .hero-copy h2 span{
+      background:var(--grad);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .hero-copy p{
+      font-size:1.04rem;
+      line-height:1.95;
+      color:var(--muted);
+      max-width:720px;
+      margin-bottom:28px;
+    }
+    .hero-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:15px 22px;
+      border-radius:16px;
+      font-weight:800;
+      transition:.3s ease;
+    }
+    .btn-primary{
+      background:var(--grad);
+      color:#fff;
+      box-shadow:0 14px 34px rgba(15,95,255,.28);
+    }
+    .btn-secondary{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      backdrop-filter:blur(12px);
+    }
+    .btn:hover{transform:translateY(-2px)}
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:30px;
+    }
+    .stat{
+      padding:22px;
+      border-radius:22px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+    }
+    .stat h3{
+      color:#fff;
+      font-size:1.55rem;
+      margin-bottom:8px;
+    }
+    .stat p{
+      color:var(--soft);
+      line-height:1.7;
+      font-size:.94rem;
+    }
+
+    .hero-side{position:relative}
+    .showcase{
+      padding:18px;
+      border-radius:30px;
+      background:linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow-lg);
+      backdrop-filter:blur(18px);
+    }
+    .showcase-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:8px 8px 16px;
+    }
+    .showcase-top h3{
+      font-size:1rem;
+      color:#fff;
+      margin-bottom:4px;
+    }
+    .showcase-top p{
+      color:var(--soft);
+      font-size:.85rem;
+    }
+    .showcase-chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      color:#dbe8ff;
+      font-weight:700;
+      font-size:.75rem;
+    }
+
+    .slideshow{
+      position:relative;
+      height:630px;
+      border-radius:24px;
+      overflow:hidden;
+      background:#0b1f47;
+    }
+    .slide{
+      position:absolute;
+      inset:0;
+      opacity:0;
+      transform:scale(1.04);
+      transition:opacity 1s ease, transform 8s ease;
+    }
+    .slide.active{
+      opacity:1;
+      transform:scale(1);
+    }
+    .slide img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .slide::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(3,10,25,.92) 10%, rgba(3,10,25,.18) 52%, rgba(3,10,25,.04) 100%);
+    }
+    .slide-overlay{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      z-index:2;
+      padding:34px 28px 88px;
+      color:#fff;
+    }
+    .slide-overlay h4{
+      font-size:1.52rem;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+    .slide-overlay p{
+      max-width:620px;
+      line-height:1.8;
+      color:#dbe8ff;
+      font-size:.97rem;
+    }
+    .slide-nav{
+      position:absolute;
+      left:18px;
+      right:18px;
+      bottom:18px;
+      z-index:5;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .dots{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:rgba(255,255,255,.34);
+      border:1px solid rgba(255,255,255,.7);
+      cursor:pointer;
+      transition:.3s ease;
+    }
+    .dot.active{
+      width:28px;
+      border-radius:999px;
+      background:#fff;
+    }
+    .slide-buttons{
+      display:flex;
+      gap:10px;
+    }
+    .slide-btn{
+      width:42px;
+      height:42px;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.14);
+      color:#fff;
+      font-size:1.1rem;
+      cursor:pointer;
+      backdrop-filter:blur(8px);
+    }
+    .float-card{
+      position:absolute;
+      padding:16px 18px;
+      border-radius:20px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(16px);
+      animation:float 4.5s ease-in-out infinite;
+    }
+    .float-card strong{
+      display:block;
+      margin-bottom:4px;
+      font-size:.95rem;
+    }
+    .float-card span{
+      color:var(--soft);
+      font-size:.82rem;
+      line-height:1.55;
+      display:block;
+    }
+    .fc1{top:-18px;right:-10px}
+    .fc2{left:-18px;bottom:22px;animation-delay:.9s}
+
+    /* about */
+    .about-grid,
+    .leadership-grid,
+    .contact-grid,
+    .cta-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+    .about-card,
+    .leader-card,
+    .contact-card,
+    .qr-card{
+      padding:30px;
+    }
+    .about-card h3,
+    .leader-card h3,
+    .contact-card h3,
+    .qr-card h3{
+      color:#fff;
+      font-size:1.38rem;
+      margin-bottom:14px;
+    }
+    .about-card p,
+    .leader-card p,
+    .contact-card p,
+    .qr-card p{
+      color:var(--muted);
+      line-height:1.9;
+    }
+    .feature-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+      margin-top:22px;
+    }
+    .feature{
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .feature strong{
+      display:block;
+      color:#fff;
+      margin-bottom:8px;
+      font-size:1rem;
+    }
+    .feature span{
+      display:block;
+      color:var(--soft);
+      line-height:1.7;
+      font-size:.94rem;
+    }
+
+    /* courses */
+    .program-intro{
+      padding:30px;
+      margin-bottom:24px;
+    }
+    .program-intro h3{
+      color:#fff;
+      font-size:1.56rem;
+      margin-bottom:12px;
+    }
+    .program-intro p{
+      color:var(--muted);
+      line-height:1.9;
+    }
+    .course-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:22px;
+    }
+    .course-card{
+      position:relative;
+      padding:28px;
+      overflow:hidden;
+      transition:.35s ease;
+    }
+    .course-card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow-lg);
+    }
+    .course-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(145deg, rgba(255,138,0,.10), rgba(15,95,255,.08));
+      z-index:0;
+    }
+    .course-card > *{position:relative;z-index:1}
+    .course-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:14px;
+    }
+    .icon-box{
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size:1.55rem;
+      flex-shrink:0;
+      background:var(--grad);
+      box-shadow:0 14px 34px rgba(15,95,255,.22);
+    }
+    .tag{
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      color:#dce8ff;
+      font-size:.74rem;
+      font-weight:800;
+      white-space:nowrap;
+    }
+    .course-card h4{
+      color:#fff;
+      font-size:1.35rem;
+      margin-bottom:10px;
+    }
+    .course-card p{
+      color:var(--muted);
+      line-height:1.88;
+      margin-bottom:16px;
+    }
+    .course-points{
+      list-style:none;
+      display:grid;
+      gap:11px;
+    }
+    .course-points li{
+      position:relative;
+      padding-left:22px;
+      line-height:1.7;
+      color:#c7d6ef;
+    }
+    .course-points li::before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:9px;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--grad);
+    }
+
+    /* future */
+    .future-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .future-card{
+      padding:24px;
+    }
+    .future-badge{
+      display:inline-block;
+      padding:7px 11px;
+      border-radius:999px;
+      margin-bottom:12px;
+      background:rgba(255,138,0,.16);
+      border:1px solid rgba(255,179,71,.22);
+      color:#ffd9a6;
+      font-size:.74rem;
+      font-weight:800;
+    }
+    .future-card h4{
+      color:#fff;
+      font-size:1.18rem;
+      margin-bottom:10px;
+    }
+    .future-card p{
+      color:var(--muted);
+      line-height:1.78;
+    }
+
+    /* leadership */
+    .leader-head{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .leader-photo{
+      width:78px;
+      height:78px;
+      border-radius:20px;
+      overflow:hidden;
+      flex-shrink:0;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:var(--shadow);
+    }
+    .leader-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+    .leader-head h4{
+      color:#fff;
+      font-size:1.2rem;
+      margin-bottom:4px;
+    }
+    .leader-head span{
+      color:#ffc57f;
+      font-weight:700;
+      font-size:.9rem;
+    }
+
+    /* highlights */
+    .highlights{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .highlight{
+      padding:24px;
+      text-align:center;
+    }
+    .highlight .icon{
+      width:64px;
+      height:64px;
+      margin:0 auto 16px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      font-size:1.55rem;
+      color:#fff;
+      background:var(--grad);
+      box-shadow:0 14px 34px rgba(15,95,255,.22);
+    }
+    .highlight h4{
+      color:#fff;
+      margin-bottom:10px;
+    }
+    .highlight p{
+      color:var(--muted);
+      line-height:1.76;
+      font-size:.95rem;
+    }
+
+    /* cta */
+    .cta{
+      padding:42px;
+      border-radius:34px;
+      background:linear-gradient(135deg,#07142d 0%, #0d2550 58%, #1b3f86 100%);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow-lg);
+    }
+    .cta h3{
+      color:#fff;
+      font-size:clamp(2rem,3vw,3rem);
+      margin-bottom:14px;
+    }
+    .cta p{
+      color:#dce8ff;
+      line-height:1.9;
+    }
+    .cta-boxes{
+      display:grid;
+      gap:14px;
+    }
+    .cta-item{
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      color:#dce8ff;
+      line-height:1.7;
+    }
+
+    /* contact */
+    .contact-list{
+      display:grid;
+      gap:14px;
+      margin-top:16px;
+    }
+    .contact-item{
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .contact-item strong{
+      display:block;
+      color:#fff;
+      margin-bottom:6px;
+    }
+    .contact-item span,
+    .contact-item a{
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .socials{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    .social{
+      padding:12px 16px;
+      border-radius:14px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      color:#fff;
+      font-weight:700;
+      box-shadow:var(--shadow);
+    }
+    .qr-box{
+      margin-top:16px;
+      padding:24px;
+      border-radius:26px;
+      text-align:center;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .qr-box img{
+      width:min(280px,100%);
+      margin:0 auto 14px;
+      padding:10px;
+      border-radius:22px;
+      background:#fff;
+      box-shadow:0 20px 50px rgba(0,0,0,.25);
+    }
+    .qr-box p{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    footer{
+      padding:28px 5vw 48px;
+      text-align:center;
+      color:var(--soft);
+      font-size:.95rem;
+    }
+
+    /* responsive */
+    @media (max-width:1100px){
+      .hero,
+      .about-grid,
+      .leadership-grid,
+      .contact-grid,
+      .cta-grid{
+        grid-template-columns:1fr;
       }
-      .program-grid,
-      .message-grid { grid-template-columns: 1fr; }
-      .hero-visual { min-height: 600px; }
+      .course-grid{grid-template-columns:1fr}
+      .future-grid,
+      .highlights{grid-template-columns:repeat(2,1fr)}
     }
 
-    @media (max-width: 920px) {
-      .menu-btn { display: inline-grid; place-items: center; }
-      .nav-links {
-        position: absolute;
-        top: calc(100% + 12px);
-        left: 10px; right: 10px;
-        padding: 16px;
-        border-radius: 22px;
-        background: rgba(255,255,255,0.92);
-        border: 1px solid rgba(255,255,255,0.86);
-        box-shadow: 0 25px 50px rgba(11,55,97,0.12);
-        backdrop-filter: blur(16px);
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
+    @media (max-width:860px){
+      .menu-toggle{display:block}
+      nav{
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        background:rgba(4,12,30,.96);
+        border-bottom:1px solid rgba(255,255,255,.08);
+        padding:0 5vw;
+        max-height:0;
+        overflow:hidden;
+        transition:max-height .35s ease;
       }
-      .nav-links.open { display: flex; }
-      .nav-cta { display: none; }
-      .hero-grid,
-      .feature-grid,
-      .faculty-grid,
-      .life-grid,
-      .stats-strip,
-      .footer-grid,
-      .gallery,
-      .cta-grid { grid-template-columns: 1fr; }
-      .hero-visual { min-height: 560px; }
-      .main-campus-card { inset: 22px 0 80px 10px; }
-      .floating-mini { width: 220px; transform: translate(2px, 20px) rotate(5deg); }
-      .campus-bottom { grid-template-columns: 1fr; }
+      nav.open{max-height:520px;padding-bottom:18px}
+      nav ul{
+        flex-direction:column;
+        align-items:flex-start;
+        padding-top:12px;
+      }
+      .slideshow{height:520px}
+      .float-card{display:none}
     }
 
-    @media (max-width: 640px) {
-      .section { padding: 72px 0; }
-      .navbar { padding: 12px; }
-      .brand-text h1 { font-size: 0.92rem; }
-      .hero { padding-top: 28px; }
-      .hero h2 { font-size: clamp(2.2rem, 13vw, 4rem); }
-      .hero p { font-size: 1rem; }
-      .hero-metrics { grid-template-columns: 1fr; }
-      .main-campus-card { padding: 18px; }
-      .campus-illustration { height: 240px; }
-      .status-chip { display: none; }
-      .floating-mini { position: relative; width: 100%; transform: none; top: auto; right: auto; margin-top: 16px; }
-      .hero-visual { min-height: auto; }
-      .main-campus-card { position: relative; inset: auto; transform: none; }
-      .metric strong { font-size: 2.15rem; }
-      .cta-box { padding: 24px; }
-      .gallery-main, .gallery-stack > div { min-height: 210px; }
+    @media (max-width:640px){
+      section{padding:74px 5vw}
+      .nav{padding:14px 5vw}
+      .hero{padding:36px 5vw 28px}
+      .hero-stats{grid-template-columns:1fr}
+      .feature-list,
+      .future-grid,
+      .highlights{grid-template-columns:1fr}
+      .slideshow{height:430px}
+      .slide-overlay{padding:24px 20px 90px}
+      .brand-text h1{font-size:1rem}
+      .brand-text p{font-size:.74rem}
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+    @keyframes load{
+      0%{transform:translateX(-140%)}
+      50%{transform:translateX(130%)}
+      100%{transform:translateX(330%)}
     }
   </style>
 </head>
 <body>
-  <div class="welcome-screen" id="welcomeScreen">
-    <div class="welcome-content">
-      <div class="welcome-badge">Future Ready • Value Driven • National Excellence</div>
-      <div class="welcome-title">Welcome to <span>CNAS</span></div>
-      <p class="welcome-sub">College of National Academic Square — where strong academics, modern learning culture, leadership development, and career-focused education come together.</p>
-      <div class="loading-bar"><span></span></div>
+
+  <div id="welcomeScreen">
+    <div class="welcome-ring">
+      <img src="https://i.imgur.com/nhDPFb6.jpeg" alt="CNAS Logo">
     </div>
+    <div class="welcome-title">Welcome to CNAS</div>
+    <div class="welcome-sub">
+      College of National Academic Square — a premium academic destination dedicated to quality education, confident learners, and meaningful future pathways.
+    </div>
+    <div class="loader"><span></span></div>
   </div>
 
-  <div class="noise"></div>
-  <div class="grid-lines"></div>
-  <div class="orb"></div>
-  <div class="particles" id="particles"></div>
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+  <div class="glow glow3"></div>
 
-  <div class="nav-wrap">
-    <nav class="navbar">
-      <a href="#top" class="brand">
-        <div class="brand-mark"><img src="https://imgur.com/a/z6Q51oJ"></div>
+  <header>
+    <div class="nav">
+      <a href="#home" class="brand">
+        <div class="brand-logo">
+          <img src="https://i.imgur.com/nhDPFb6.jpeg" alt="CNAS Logo">
+        </div>
         <div class="brand-text">
-          <h1>College of National Academic Square</h1>
-          <p>CNAS • Excellence in Higher Learning</p>
+          <h1>CNAS</h1>
+          <p>College of National Academic Square</p>
         </div>
       </a>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#programs">Programs</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#faculty">Faculty</a>
-        <a href="#student-life">Student Life</a>
-        <a href="#admission">Admissions</a>
-      </div>
+      <button class="menu-toggle" id="menuToggle">&#9776;</button>
 
-      <a class="nav-cta" href="#admission">Apply for Inquiry</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-    </nav>
-  </div>
-
-  <header class="hero container" id="top">
-    <div class="hero-grid">
-      <div class="hero-copy reveal visible">
-        <div class="eyebrow">Orange • Blue • White Learning Identity</div>
-        <h2>Shape your <span class="grad">future with confidence</span> at CNAS.</h2>
-        <p>
-          CNAS is designed as a modern academic destination for ambitious learners seeking a high-quality +2 and bachelor’s journey in Nepal. With limited class sizes, strong mentoring, career-oriented delivery, vibrant campus culture, and future-focused programs, CNAS blends discipline, innovation, and opportunity in one inspiring educational environment.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#programs">Explore Programs</a>
-          <a class="btn btn-secondary" href="#admission">Admission Process</a>
-        </div>
-        <div class="hero-metrics">
-          <div class="metric">
-            <strong data-counter="4">0</strong>
-            <span>High School Specializations</span>
-          </div>
-          <div class="metric">
-            <strong data-counter="4">0</strong>
-            <span>TU Bachelor Programs</span>
-          </div>
-          <div class="metric">
-            <strong data-counter="100">0</strong>
-            <span>% Commitment to Student Growth</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal">
-        <div class="glass-card main-campus-card">
-          <div class="campus-top">
-            <div class="campus-id">
-              <div class="small-mark">C</div>
-              <div>
-                <h3>CNAS Digital Campus Vision</h3>
-                <p>Professional, disciplined, student-centered learning experience</p>
-              </div>
-            </div>
-            <div class="status-chip">Admissions Open</div>
-          </div>
-
-          <div class="campus-illustration">
-            <div class="sun"></div>
-            <div class="mountain one"></div>
-            <div class="mountain two"></div>
-            <div class="building"></div>
-            <div class="path"></div>
-            <div class="tree left"></div>
-            <div class="tree right"></div>
-          </div>
-
-          <div class="campus-bottom">
-            <div class="ticker">
-              <div class="ticker-track">
-                <span class="course-pill">+2 Computer Science</span>
-                <span class="course-pill">+2 Hotel Management</span>
-                <span class="course-pill">+2 Business Studies</span>
-                <span class="course-pill">+2 Travel & Mountaineering</span>
-                <span class="course-pill">TU BBS</span>
-                <span class="course-pill">TU BBA</span>
-                <span class="course-pill">TU B.Ed.</span>
-                <span class="course-pill">TU BA</span>
-                <span class="course-pill">Coming Soon: Science</span>
-                <span class="course-pill">Coming Soon: BSM</span>
-                <span class="course-pill">+2 Computer Science</span>
-                <span class="course-pill">+2 Hotel Management</span>
-                <span class="course-pill">+2 Business Studies</span>
-                <span class="course-pill">+2 Travel & Mountaineering</span>
-              </div>
-            </div>
-            <div class="corner-note">
-              <h4>Why CNAS?</h4>
-              <p>Focused classrooms, practical teaching, professional culture, modern presentation style, and future-readiness for university, career, and leadership growth.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="floating-mini">
-          <h4>Academic Experience Index</h4>
-          <p>Strong mentoring, skill-based exposure, communication development, and student support built into the learning ecosystem.</p>
-          <div class="bar"><span></span></div>
-          <div class="mini-tag">Student-first model</div>
-        </div>
-      </div>
+      <nav id="navMenu">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#highschool">High School</a></li>
+          <li><a href="#bachelors">Bachelors</a></li>
+          <li><a href="#future">Future Programs</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#contact" class="nav-btn">Admissions</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">About CNAS</div>
-        <h3>A college built to combine academic depth, personal growth, and career direction.</h3>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="badge">CNAS • Excellence • Vision • Opportunity</div>
+        <h2>Build your future in a <span>college designed for growth</span></h2>
         <p>
-          The College of National Academic Square (CNAS) is envisioned as a premium learning institution for students who want more than just a classroom. CNAS emphasizes quality delivery, limited-size classes, close faculty support, academic discipline, confidence-building, and pathways to university, employment, entrepreneurship, and national contribution.
+          College of National Academic Square is presented as a modern academic institution where students begin with strong high school foundations and progress toward confident bachelor-level study. CNAS is shaped around disciplined learning, supportive guidance, professional presentation, and future-focused programs that help students grow academically, personally, and professionally.
         </p>
-      </div>
-
-      <div class="feature-grid">
-        <div class="card reveal">
-          <div class="icon">🎯</div>
-          <h4>Limited Class Size</h4>
-          <p>Smaller groups create stronger focus, closer teacher attention, better participation, and a more personalized academic journey for every student.</p>
+        <div class="hero-actions">
+          <a href="#highschool" class="btn btn-primary">Explore Programs</a>
+          <a href="#contact" class="btn btn-secondary">Contact Admissions</a>
         </div>
-        <div class="card reveal">
-          <div class="icon">📘</div>
-          <h4>Strong Curriculum Delivery</h4>
-          <p>Programs are designed to be syllabus-aligned while also building presentation skills, analytical thinking, communication, and real-world confidence.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">💼</div>
-          <h4>Career Orientation</h4>
-          <p>From business and hospitality to education and technology, CNAS aims to connect learning with actual future possibilities and practical understanding.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🌐</div>
-          <h4>Modern Campus Culture</h4>
-          <p>CNAS promotes professionalism, innovation, co-curricular participation, leadership opportunities, and a refined student environment.</p>
-        </div>
-      </div>
-
-      <div class="gallery reveal">
-        <div class="gallery-main">
-          <div class="overlay"></div>
-          <div class="text">
-            <h4>Academic culture with vision</h4>
-            <p>CNAS is positioned as a place where discipline meets creativity, and where national values meet global readiness.</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <h3>NEB + TU</h3>
+            <p>One institution offering both high school and bachelor-level opportunities under trusted academic structures.</p>
           </div>
-        </div>
-        <div class="gallery-stack">
-          <div class="one">
-            <div class="overlay"></div>
-            <div class="text">
-              <h4>Mentorship focused</h4>
-              <p>Students grow faster when guidance is consistent, visible, and encouraging.</p>
-            </div>
+          <div class="stat">
+            <h3>Student-Centered</h3>
+            <p>A supportive learning culture focused on confidence, clarity, communication, and long-term growth.</p>
           </div>
-          <div class="two">
-            <div class="overlay"></div>
-            <div class="text">
-              <h4>Future-ready ecosystem</h4>
-              <p>Designed for learners aiming at university success, employability, and leadership impact.</p>
-            </div>
+          <div class="stat">
+            <h3>Future Ready</h3>
+            <p>Programs and expansion plans designed to reflect tomorrow’s academic and professional direction.</p>
           </div>
         </div>
       </div>
 
-      <div class="stats-strip reveal">
-        <div class="stat"><strong data-counter="8">0</strong><span>Program Tracks</span></div>
-        <div class="stat"><strong data-counter="20">0</strong><span>Student-Centered Features</span></div>
-        <div class="stat"><strong data-counter="12">0</strong><span>Months of Learning Momentum</span></div>
-        <div class="stat"><strong data-counter="360">0</strong><span>Degree of Campus Development</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="programs">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">Programs Offered</div>
-        <h3>High school and bachelor’s programs designed for academic strength and professional direction.</h3>
-        <p>
-          CNAS offers both NEB-based high school education and Tribhuvan University bachelor’s programs. Each pathway is presented with a strong academic foundation, skills focus, and future progression in mind.
-        </p>
-      </div>
-
-      <div class="program-grid">
-        <article class="card program-card reveal">
-          <div class="program-header">
+      <div class="hero-side reveal">
+        <div class="showcase">
+          <div class="showcase-top">
             <div>
-              <h4>NEB High School Programs (+2)</h4>
-              <div class="pill-row">
-                <span class="pill">NEB Framework</span>
-                <span class="pill">Class XI & XII</span>
-                <span class="pill">Career Foundation</span>
+              <h3>CNAS Campus Experience</h3>
+              <p>Replace the image links later with your real campus photos.</p>
+            </div>
+            <div class="showcase-chips">
+              <span class="chip">Premium UI</span>
+              <span class="chip">Static Ready</span>
+            </div>
+          </div>
+
+          <div class="slideshow" id="slideshow">
+            <div class="slide active">
+              <img src="https://i.imgur.com/nhDPFb6.jpeg" alt="Campus 1">
+              <div class="slide-overlay">
+                <h4>A campus built for ambition</h4>
+                <p>CNAS is presented as a vibrant learning environment where focus, discipline, opportunity, and guidance come together.</p>
               </div>
             </div>
-            <div class="icon">🎓</div>
+            <div class="slide">
+              <img src="https://i.imgur.com/8WhpmDV.jpeg" alt="Campus 2">
+              <div class="slide-overlay">
+                <h4>Learning with confidence</h4>
+                <p>Students are encouraged to build strong academic foundations and move forward with clarity toward higher education and career possibilities.</p>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="https://i.imgur.com/MXfcQ5B.jpeg" alt="Campus 3">
+              <div class="slide-overlay">
+                <h4>Modern academic presentation</h4>
+                <p>CNAS combines quality education with a polished institutional identity that feels professional, welcoming, and future-oriented.</p>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="https://i.imgur.com/BxldnUL.jpeg" alt="Campus 4">
+              <div class="slide-overlay">
+                <h4>Supportive educational culture</h4>
+                <p>The institution values approachable faculty, regular progress, student motivation, and disciplined academic growth.</p>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="https://i.imgur.com/cvRdhN5.jpeg" alt="Campus 5">
+              <div class="slide-overlay">
+                <h4>Programs connected to real futures</h4>
+                <p>Every stream at CNAS is positioned to help students connect education with meaningful professional direction.</p>
+              </div>
+            </div>
+
+            <div class="slide-nav">
+              <div class="dots" id="dots"></div>
+              <div class="slide-buttons">
+                <button class="slide-btn" id="prevSlide">&#10094;</button>
+                <button class="slide-btn" id="nextSlide">&#10095;</button>
+              </div>
+            </div>
           </div>
-          <div class="program-body">
+        </div>
+
+        <div class="float-card fc1">
+          <strong>Academic Strength</strong>
+          <span>Programs selected for relevance, credibility, and student progression</span>
+        </div>
+
+        <div class="float-card fc2">
+          <strong>Modern Learning</strong>
+          <span>A refined and aspirational identity for students and families</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title reveal">About CNAS</h2>
+        <p class="section-sub reveal">
+          College of National Academic Square is introduced as a progressive institution committed to academic quality, student confidence, and meaningful educational opportunity. The college values discipline, communication, practical direction, and an environment where learners can grow with purpose.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-card glass reveal">
+            <h3>Academic philosophy</h3>
             <p>
-              At the secondary level, CNAS is designed to deliver strong +2 academic pathways under Nepal’s National Examination Board. These programs aim to strengthen knowledge, communication, subject understanding, confidence, and readiness for higher study or professional engagement.
+              At CNAS, education is presented as more than routine study. The institution emphasizes conceptual understanding, consistency, participation, communication, and the development of confident learners who are prepared for university life and professional futures. Students are guided in ways that help them discover their strengths while building solid academic foundations.
+            </p>
+          </div>
+
+          <div class="about-card glass reveal">
+            <h3>Why CNAS stands out</h3>
+            <p>
+              CNAS combines a strong visual identity, balanced program structure, student-focused learning culture, and long-term academic vision. It is designed to feel modern, reliable, ambitious, and welcoming for both students and families.
             </p>
 
-            <div class="accordion">
-              <div class="acc-item active">
-                <button class="acc-btn"><span>Computer Science</span><span>+</span></button>
-                <div class="acc-content">
-                  <p>Built for students interested in digital systems, logic, software basics, applications, multimedia, web concepts, data handling, and problem-solving. It suits students aiming for IT, computing, digital business, software learning, or modern technical literacy.</p>
-                </div>
+            <div class="feature-list">
+              <div class="feature">
+                <strong>Quality pathways</strong>
+                <span>Strong NEB and TU routes that support progression into higher study and real career options.</span>
               </div>
-              <div class="acc-item">
-                <button class="acc-btn"><span>Hotel Management</span><span>+</span></button>
-                <div class="acc-content">
-                  <p>This stream introduces hospitality operations, front office understanding, food and beverage service, customer care, tourism awareness, and the professional behavior expected in hotels and service industries.</p>
-                </div>
+              <div class="feature">
+                <strong>Professional environment</strong>
+                <span>A refined campus image with structure, academic seriousness, and student motivation.</span>
               </div>
-              <div class="acc-item">
-                <button class="acc-btn"><span>Business Studies</span><span>+</span></button>
-                <div class="acc-content">
-                  <p>Ideal for students who want a base in commerce, management, entrepreneurship, office systems, business communication, economics-oriented thinking, and organizational understanding for future business education.</p>
-                </div>
+              <div class="feature">
+                <strong>Student development</strong>
+                <span>Focus on confidence, communication, analytical thinking, and responsible growth.</span>
               </div>
-              <div class="acc-item">
-                <button class="acc-btn"><span>Travel and Mountaineering</span><span>+</span></button>
-                <div class="acc-content">
-                  <p>Designed for Nepal’s tourism and adventure context, this area develops foundational awareness in travel service, trekking and mountaineering culture, destination knowledge, communication, safety sensitivity, and tourism professionalism.</p>
-                </div>
+              <div class="feature">
+                <strong>Expansion vision</strong>
+                <span>Future plans in science, sports science, and nutrition show institutional ambition.</span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <ul>
-              <li>Strong conceptual teaching with regular class interaction and presentation practice.</li>
-              <li>Balanced focus on subject knowledge, confidence, discipline, and communication skills.</li>
-              <li>Suitable for students seeking university progression as well as practical readiness.</li>
+    <section id="highschool">
+      <div class="container">
+        <h2 class="section-title reveal">High School Programs</h2>
+        <p class="section-sub reveal">
+          The high school wing of CNAS is built under the National Examination Board framework and is positioned to help students strengthen subject knowledge, academic discipline, communication ability, and long-term educational direction.
+        </p>
+
+        <div class="program-intro glass reveal">
+          <h3>NEB +2 level at CNAS</h3>
+          <p>
+            At this level, students need clear guidance, a strong learning environment, and academic direction that supports future choices. CNAS presents its +2 programs as career-aware pathways that combine subject understanding with confidence, focus, and readiness for bachelor-level study.
+          </p>
+        </div>
+
+        <div class="course-grid">
+          <div class="course-card glass reveal">
+            <div class="course-top">
+              <div class="icon-box">💼</div>
+              <div class="tag">NEB Management</div>
+            </div>
+            <h4>Business Studies</h4>
+            <p>
+              Business Studies at CNAS is ideal for students interested in commerce, entrepreneurship, management, finance, and the world of organizations and trade. The stream is designed to help students build a strong academic base for future study in management and related fields while also developing practical awareness and decision-making confidence.
+            </p>
+            <ul class="course-points">
+              <li>Builds foundations in business, management, entrepreneurship, and commercial thinking</li>
+              <li>Supports progression into BBS, BBA, business, banking, and administration</li>
+              <li>Encourages leadership, communication, and practical analytical awareness</li>
             </ul>
           </div>
-        </article>
 
-        <article class="card program-card reveal">
-          <div class="program-header">
-            <div>
-              <h4>Tribhuvan University Bachelor’s Programs</h4>
-              <div class="pill-row">
-                <span class="pill">TU Affiliation Vision</span>
-                <span class="pill">Academic + Professional</span>
-                <span class="pill">University Pathway</span>
-              </div>
+          <div class="course-card glass reveal">
+            <div class="course-top">
+              <div class="icon-box">💻</div>
+              <div class="tag">NEB Technology</div>
             </div>
-            <div class="icon">🏛️</div>
-          </div>
-          <div class="program-body">
+            <h4>Computer Science</h4>
             <p>
-              CNAS plans its bachelor’s identity around recognized Tribhuvan University programs that offer both academic credibility and practical relevance. These programs are ideal for students who want solid foundations for jobs, teaching, administration, entrepreneurship, and advanced study.
+              Computer Science at CNAS is suited to students who want to understand digital systems, computational thinking, and the principles behind modern technology. The stream strengthens logic, problem-solving, and digital literacy while helping learners prepare for future study in IT, software, digital business, and other technology-driven areas.
             </p>
-
-            <div class="accordion">
-              <div class="acc-item active">
-                <button class="acc-btn"><span>BBS — Bachelor of Business Studies</span><span>+</span></button>
-                <div class="acc-content">
-                  <p>A broad management degree that helps students understand accounting, finance, marketing, human resource management, economics, entrepreneurship, and business decision-making in a changing environment.</p>
-                </div>
-              </div>
-              <div class="acc-item">
-                <button class="acc-btn"><span>BBA — Bachelor of Business Administration</span><span>+</span></button>
-                <div class="acc-content">
-                  <p>A more structured management program with semester-based intensity, leadership development, analytical learning, communication, project work, and managerial readiness for modern business environments.</p>
-                </div>
-              </div>
-              <div class="acc-item">
-                <button class="acc-btn"><span>B.Ed. — Bachelor of Education</span><span>+</span></button>
-                <div class="acc-content">
-                  <p>A professional and academic degree intended for future educators and education professionals, combining subject knowledge, pedagogy, classroom understanding, educational foundations, and teaching competence.</p>
-                </div>
-              </div>
-              <div class="acc-item">
-                <button class="acc-btn"><span>BA — Bachelor of Arts</span><span>+</span></button>
-                <div class="acc-content">
-                  <p>A flexible humanities and social sciences degree that supports critical thinking, writing, social analysis, and subject specialization in areas relevant to society, policy, communication, and public life.</p>
-                </div>
-              </div>
-            </div>
-
-            <ul>
-              <li>Academic pathways designed for employability, higher studies, and professional maturity.</li>
-              <li>Learning support that values communication, writing, analysis, and personality development.</li>
-              <li>Ideal for learners targeting business, education, administration, or humanities-based careers.</li>
+            <ul class="course-points">
+              <li>Develops logical reasoning, technology confidence, and digital understanding</li>
+              <li>Supports future movement into IT, software, computing, and related sectors</li>
+              <li>Helps students connect study with the realities of the modern digital world</li>
             </ul>
           </div>
-        </article>
-      </div>
 
-      <div class="highlight-banner reveal">
-        <div>
-          <h4>Coming Soon at CNAS</h4>
-          <p>Science program expansion and a future <strong>Bio Sports Management</strong> track are part of the college’s long-term academic development plan.</p>
-        </div>
-        <a href="#admission" class="btn btn-primary">Stay Updated</a>
-      </div>
-
-      <div class="timeline reveal">
-        <div class="step">
-          <div class="num">01</div>
-          <div>
-            <h4>Foundation Stage</h4>
-            <p>Students build conceptual clarity, discipline, communication, and subject confidence through guided instruction and focused classroom engagement.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="num">02</div>
-          <div>
-            <h4>Application Stage</h4>
-            <p>Class activities, presentations, assignments, and discussion culture help learners connect theory with practice and become more expressive and analytical.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="num">03</div>
-          <div>
-            <h4>Progression Stage</h4>
-            <p>Students prepare for board or university success while developing habits needed for internships, higher education, entrepreneurship, teaching, or employment.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="leadership">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">Leadership Messages</div>
-        <h3>Words of direction from the academic leadership of CNAS.</h3>
-        <p>
-          Strong institutions are guided by strong educational values. CNAS is shaped by a vision of disciplined learning, student care, quality delivery, and national-level academic contribution.
-        </p>
-      </div>
-
-      <div class="message-grid">
-        <div class="card message-card reveal">
-          <div>
-            <div class="icon">🧭</div>
-            <h4>Message from the Campus Chief</h4>
-            <p class="message-quote">
-              “At CNAS, our mission is not only to complete a syllabus but to shape capable, confident, ethical, and future-ready students. We believe education must develop intellect, discipline, communication, responsibility, and the courage to lead. Our commitment is to create an environment where every learner receives quality guidance and genuine academic support.”
-            </p>
-          </div>
-          <div class="message-sign">
-            <div class="avatar">CC</div>
-            <div>
-              <strong>Campus Chief</strong>
-              <span>College of National Academic Square (CNAS)</span>
+          <div class="course-card glass reveal">
+            <div class="course-top">
+              <div class="icon-box">🏔️</div>
+              <div class="tag">NEB Tourism Focus</div>
             </div>
-          </div>
-        </div>
-
-        <div class="card message-card reveal">
-          <div>
-            <div class="icon">🌟</div>
-            <h4>Message from the Vice Chief</h4>
-            <p class="message-quote">
-              “CNAS stands for guided growth. We want students to feel challenged, supported, and inspired every day. From class discipline and teacher accessibility to student expression and skill development, we are building a learning culture that is serious in purpose and rich in opportunity. The future belongs to prepared minds, and CNAS is here to help shape them.”
-            </p>
-          </div>
-          <div class="message-sign">
-            <div class="avatar">VC</div>
-            <div>
-              <strong>Vice Chief</strong>
-              <span>Academic and Student Development Wing</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faculty">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">Faculty & Teaching Quality</div>
-        <h3>Dedicated faculty, guided classrooms, and an environment where students are seen, heard, and supported.</h3>
-        <p>
-          CNAS highlights faculty strength as one of its core pillars. A strong faculty culture means better explanation, better mentoring, better discipline, and better student confidence. The college places value on preparation, student engagement, academic professionalism, and supportive classroom delivery.
-        </p>
-      </div>
-
-      <div class="faculty-grid">
-        <div class="card reveal">
-          <div class="icon">👩‍🏫</div>
-          <h4>Experienced and Supportive Teachers</h4>
-          <p>CNAS presents its faculty as academically sound, approachable, and committed to helping students understand concepts deeply rather than memorizing without direction.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🧠</div>
-          <h4>Conceptual Teaching</h4>
-          <p>Lessons are designed to encourage questioning, clarity, participation, and practical interpretation, helping students become stronger thinkers and better communicators.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🤝</div>
-          <h4>Mentorship and Monitoring</h4>
-          <p>Regular interaction, classroom attention, and academic follow-up strengthen performance while making students feel guided throughout the year.</p>
-        </div>
-      </div>
-
-      <div class="highlight-banner reveal">
-        <div>
-          <h4>What makes CNAS faculty culture special?</h4>
-          <p>Prepared teaching, better student reach, stronger communication, presentation support, academic discipline, and a learning style that balances rigor with encouragement.</p>
-        </div>
-        <a class="btn btn-secondary" href="#student-life">See Student Life</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="student-life">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="tag">Student Life & Campus Experience</div>
-        <h3>A campus that values participation, confidence, identity, and well-rounded growth.</h3>
-        <p>
-          CNAS is not imagined as a passive institution. It is built around the idea that students should speak, present, compete, think, organize, collaborate, and grow. Academic learning becomes stronger when supported by culture, activities, and opportunity.
-        </p>
-      </div>
-
-      <div class="life-grid">
-        <div class="card reveal">
-          <div class="icon">🎤</div>
-          <h4>Presentation & Communication</h4>
-          <p>Students are encouraged to express ideas clearly through speaking, projects, class discussions, and organized academic presentation culture.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🏅</div>
-          <h4>Co-Curricular Energy</h4>
-          <p>Leadership events, educational competitions, seminars, social activities, and skill-building engagements support confidence beyond the classroom.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🧑‍💻</div>
-          <h4>Modern Learning Exposure</h4>
-          <p>Whether in technology, business, hospitality, education, or social studies, students gain exposure to the language and rhythm of contemporary academic life.</p>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🫶</div>
-          <h4>Healthy Learning Atmosphere</h4>
-          <p>Respect, discipline, support, and positive academic culture help learners stay motivated and focused on both progress and personal character.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section cta-section" id="admission">
-    <div class="container">
-      <div class="cta-box reveal">
-        <div class="cta-grid">
-          <div>
-            <h3>Start your academic journey with CNAS.</h3>
+            <h4>Travel and Mountaineering</h4>
             <p>
-              Whether you are planning your +2 future or stepping into university-level education, CNAS is designed to offer a serious, attractive, and student-focused academic destination. The combination of disciplined learning, modern visual identity, faculty support, and program depth makes CNAS a strong place to build the next chapter of your life.
+              Travel and Mountaineering is a distinctive academic pathway especially relevant to Nepal’s geography and tourism identity. At CNAS, the stream is positioned for students who are interested in travel services, destination awareness, trekking culture, mountain environments, and the broader tourism and adventure sectors.
+            </p>
+            <ul class="course-points">
+              <li>Connects learning with Nepal’s tourism and mountain-based opportunities</li>
+              <li>Supports future interest in tourism management, guiding, and travel operations</li>
+              <li>Develops communication, service orientation, and destination awareness</li>
+            </ul>
+          </div>
+
+          <div class="course-card glass reveal">
+            <div class="course-top">
+              <div class="icon-box">🏨</div>
+              <div class="tag">NEB Hospitality</div>
+            </div>
+            <h4>Hotel Management</h4>
+            <p>
+              Hotel Management at CNAS is designed for students interested in hospitality systems, guest service, professionalism, and service-oriented industries. The stream introduces learners to the broader hospitality world while building presentation skill, discipline, and customer-focused thinking.
+            </p>
+            <ul class="course-points">
+              <li>Introduces hospitality operations, service culture, and industry awareness</li>
+              <li>Supports future study in hospitality, tourism, and hotel administration</li>
+              <li>Strengthens professionalism, communication, and service confidence</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bachelors">
+      <div class="container">
+        <h2 class="section-title reveal">Bachelor Programs</h2>
+        <p class="section-sub reveal">
+          The bachelor section of CNAS is designed under Tribhuvan University and highlights academically valuable programs that help students progress into more specialized, mature, and professionally relevant education.
+        </p>
+
+        <div class="program-intro glass reveal">
+          <h3>Tribhuvan University programs at CNAS</h3>
+          <p>
+            At bachelor level, students require a dependable environment, subject depth, and meaningful academic direction. CNAS positions its TU programs as strong foundations for further study, careers, public engagement, business growth, educational development, and broader intellectual maturity.
+          </p>
+        </div>
+
+        <div class="course-grid">
+          <div class="course-card glass reveal">
+            <div class="course-top">
+              <div class="icon-box">📊</div>
+              <div class="tag">TU Management</div>
+            </div>
+            <h4>BBS — Bachelor of Business Studies</h4>
+            <p>
+              BBS at CNAS is presented as a broad and dependable management degree that helps students build strong understanding in business, accounting, economics, administration, and communication. It is suitable for learners seeking flexibility across multiple professional directions in both public and private sectors.
+            </p>
+            <ul class="course-points">
+              <li>Provides broad understanding across business and management-related disciplines</li>
+              <li>Supports careers in banking, administration, commerce, and organizational work</li>
+              <li>Offers a reliable base for students who value flexibility and long-term options</li>
+            </ul>
+          </div>
+
+          <div class="course-card glass reveal">
+            <div class="course-top">
+              <div class="icon-box">📈</div>
+              <div class="tag">TU Management</div>
+            </div>
+            <h4>BBA — Bachelor of Business Administration</h4>
+            <p>
+              BBA at CNAS is introduced as a more modern and professionally oriented management degree for students who want to strengthen leadership, strategic thinking, business communication, and applied managerial understanding. It is well suited to ambitious learners targeting corporate and entrepreneurial environments.
+            </p>
+            <ul class="course-points">
+              <li>Emphasizes leadership, decision-making, teamwork, and management application</li>
+              <li>Supports careers in corporate settings, startups, and business development</li>
+              <li>Appeals to students seeking a modern degree with strong workplace relevance</li>
+            </ul>
+          </div>
+
+          <div class="course-card glass reveal">
+            <div class="course-top">
+              <div class="icon-box">📚</div>
+              <div class="tag">TU Humanities</div>
+            </div>
+            <h4>BA — Bachelor of Arts</h4>
+            <p>
+              The BA program at CNAS is positioned as a rich and meaningful pathway for students interested in society, language, culture, public issues, and critical thought. It supports students who value wider perspective, social awareness, communication strength, and intellectual depth.
+            </p>
+            <ul class="course-points">
+              <li>Encourages critical thinking, communication, and social understanding</li>
+              <li>Supports futures in media, public service, research, and civil sectors</li>
+              <li>Helps students grow into informed and thoughtful individuals</li>
+            </ul>
+          </div>
+
+          <div class="course-card glass reveal">
+            <div class="course-top">
+              <div class="icon-box">🎓</div>
+              <div class="tag">TU Education</div>
+            </div>
+            <h4>B.Ed. — Bachelor of Education</h4>
+            <p>
+              B.Ed. at CNAS is presented as a purposeful degree for students who want to become capable teachers, academic mentors, and education-focused professionals. The program combines subject knowledge with pedagogy, learning principles, and the values required in responsible educational environments.
+            </p>
+            <ul class="course-points">
+              <li>Focuses on teaching methodology, educational understanding, and classroom preparation</li>
+              <li>Supports careers in teaching, academic institutions, and education services</li>
+              <li>Prepares students to become confident professionals in the field of education</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="future">
+      <div class="container">
+        <h2 class="section-title reveal">Future Academic Expansion</h2>
+        <p class="section-sub reveal">
+          CNAS is also presented as an institution with forward-looking academic ambition. Alongside the current programs, the college plans to expand into new fields that reflect student demand, national relevance, and long-term educational opportunity.
+        </p>
+
+        <div class="future-grid">
+          <div class="future-card glass reveal">
+            <span class="future-badge">Planned NEB Addition</span>
+            <h4>Science</h4>
+            <p>
+              CNAS plans to introduce Science at the high school level for students aiming toward technical, health, engineering, and research-oriented futures.
             </p>
           </div>
-          <div class="cta-panel">
-            <h4>Admission Highlights</h4>
-            <ul class="cta-list">
-              <li>Focused classroom environment with limited student size.</li>
-              <li>NEB and TU-aligned program vision with strong presentation culture.</li>
-              <li>Ideal for students seeking quality, confidence, and long-term growth.</li>
-              <li>Science and Bio Sports Management planned for future expansion.</li>
-            </ul>
-            <div class="hero-actions" style="margin: 18px 0 0;">
-              <a class="btn btn-primary" href="#top">Back to Top</a>
-              <a class="btn btn-secondary" href="mailto:admissions@cnas.edu.np">Email Inquiry</a>
+
+          <div class="future-card glass reveal">
+            <span class="future-badge">Planned NEB Addition</span>
+            <h4>Sports Science</h4>
+            <p>
+              A future Sports Science stream at +2 level can position CNAS as a progressive institution that values human performance, movement, fitness, and athletic development.
+            </p>
+          </div>
+
+          <div class="future-card glass reveal">
+            <span class="future-badge">Planned Bachelor Addition</span>
+            <h4>Sports Science</h4>
+            <p>
+              At bachelor level, Sports Science can open pathways connected to coaching, wellness, performance training, and broader sports-related professional opportunities.
+            </p>
+          </div>
+
+          <div class="future-card glass reveal">
+            <span class="future-badge">Planned Bachelor Addition</span>
+            <h4>Nutrition</h4>
+            <p>
+              Nutrition as a future bachelor program can give CNAS a strong modern edge by linking health awareness, food science, wellness, and lifestyle education.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <div class="container">
+        <h2 class="section-title reveal">Message from Leadership</h2>
+        <p class="section-sub reveal">
+          These are polished final-style messages that fit a real college website and can be kept or later replaced with official statements from the college.
+        </p>
+
+        <div class="leadership-grid">
+          <div class="leader-card glass reveal">
+            <div class="leader-head">
+              <div class="leader-photo">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop" alt="Campus Chief">
+              </div>
+              <div>
+                <h4>Message from the Campus Chief</h4>
+                <span>Campus Chief</span>
+              </div>
+            </div>
+            <p>
+              At CNAS, we believe that education must be purposeful, disciplined, and transformative. Our commitment is to create an environment where students are guided with care, encouraged with vision, and inspired to grow into capable, confident, and responsible individuals. Every program at CNAS is designed to help learners move forward with stronger knowledge, clearer ambition, and deeper direction.
+            </p>
+          </div>
+
+          <div class="leader-card glass reveal">
+            <div class="leader-head">
+              <div class="leader-photo">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" alt="Vice Chief">
+              </div>
+              <div>
+                <h4>Message from the Vice Chief</h4>
+                <span>Vice Chief</span>
+              </div>
+            </div>
+            <p>
+              CNAS is envisioned as a place where students can build a strong foundation, discover their strengths, and prepare for meaningful futures. We value quality teaching, respectful discipline, communication development, and an atmosphere that encourages students to think critically and perform with confidence. Our goal is to offer a balanced experience that combines academic seriousness with support and opportunity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <div class="container">
+        <h2 class="section-title reveal">Campus Highlights</h2>
+        <p class="section-sub reveal">
+          CNAS is presented as a modern and student-friendly campus that values both academic seriousness and a positive learning environment.
+        </p>
+
+        <div class="highlights">
+          <div class="highlight glass reveal">
+            <div class="icon">🏫</div>
+            <h4>Well-managed classrooms</h4>
+            <p>Organized learning spaces designed to support focus, participation, and strong academic performance.</p>
+          </div>
+
+          <div class="highlight glass reveal">
+            <div class="icon">🖥️</div>
+            <h4>Technology-friendly environment</h4>
+            <p>A campus culture that values digital readiness, academic presentation, and modern educational exposure.</p>
+          </div>
+
+          <div class="highlight glass reveal">
+            <div class="icon">📖</div>
+            <h4>Supportive faculty culture</h4>
+            <p>Approachable teaching and guided learning help students remain motivated, focused, and confident.</p>
+          </div>
+
+          <div class="highlight glass reveal">
+            <div class="icon">🌍</div>
+            <h4>Career and progression focus</h4>
+            <p>Programs are positioned to help learners move confidently toward higher study and future opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container reveal">
+        <div class="cta">
+          <div class="cta-grid">
+            <div>
+              <h3>Start your academic journey at CNAS</h3>
+              <p>
+                Whether you are preparing for your high school years under NEB or looking for a trusted bachelor-level institution under Tribhuvan University, CNAS is presented as a place where ambition is supported, discipline is respected, and futures are built with confidence.
+              </p>
+            </div>
+            <div class="cta-boxes">
+              <div class="cta-item"><strong>Admissions Guidance</strong><br>Contact the college for counseling, program details, and enrollment support.</div>
+              <div class="cta-item"><strong>Academic Direction</strong><br>Choose from current streams and explore the future expansion vision of the institution.</div>
+              <div class="cta-item"><strong>Campus Confidence</strong><br>Study in an environment shaped by quality, structure, and student-centered values.</div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Contact CNAS</h2>
+        <p class="section-sub reveal">
+          This section is ready for final use. You only need to replace the phone number, email, address, Facebook link, QR image, and image URLs with your real college details.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-card glass reveal">
+            <h3>Admissions and inquiry</h3>
+            <p>
+              Students and parents are welcome to contact CNAS for program counseling, admission information, campus visits, and academic guidance.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Phone Number</strong>
+                <span>+977-9800000000</span>
+              </div>
+              <div class="contact-item">
+                <strong>Email Address</strong>
+                <span>info@cnas.edu.np</span>
+              </div>
+              <div class="contact-item">
+                <strong>Campus Address</strong>
+                <span>Kathmandu, Nepal</span>
+              </div>
+              <div class="contact-item">
+                <strong>Office Hours</strong>
+                <span>Sunday – Friday | 7:00 AM – 4:00 PM</span>
+              </div>
+            </div>
+
+            <div class="socials">
+              <a class="social" href="https://facebook.com/" target="_blank">Official Facebook Page</a>
+              <a class="social" href="#home">Back to Top</a>
+            </div>
+          </div>
+
+          <div class="qr-card glass reveal">
+            <h3>Scan for quick access</h3>
+            <p>
+              Replace this QR image with your official college QR code that links to admissions, contact details, brochure, inquiry form, or map location.
+            </p>
+
+            <div class="qr-box">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://example.com" alt="QR Code">
+              <p>Update the QR link later with your official QR image or a generated QR destination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-box reveal">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <div class="brand" style="margin-bottom: 12px;">
-              <div class="brand-mark"><span>CN</span></div>
-              <div class="brand-text">
-                <h1>CNAS</h1>
-                <p>College of National Academic Square</p>
-              </div>
-            </div>
-            <p>
-              A concept website for a professional college brand focused on academic excellence, attractive design, and future-oriented learning opportunities in Nepal.
-            </p>
-            <div class="socials">
-              <a href="#">f</a>
-              <a href="#">in</a>
-              <a href="#">▶</a>
-              <a href="#">◎</a>
-            </div>
-          </div>
-          <div class="footer-col">
-            <h4>Programs</h4>
-            <ul>
-              <li>+2 Computer Science</li>
-              <li>+2 Hotel Management</li>
-              <li>+2 Business Studies</li>
-              <li>+2 Travel & Mountaineering</li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Bachelor’s</h4>
-            <ul>
-              <li>TU BBS</li>
-              <li>TU BBA</li>
-              <li>TU B.Ed.</li>
-              <li>TU BA</li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Future Expansion</h4>
-            <ul>
-              <li>Science Program</li>
-              <li>Bio Sports Management</li>
-              <li>Career Services</li>
-              <li>Advanced Student Support</li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          © <span id="year"></span> CNAS — College of National Academic Square. Crafted in orange, blue, and white with a modern academic identity.
-        </div>
-      </div>
-    </div>
+    © <span id="year"></span> CNAS — College of National Academic Square. All rights reserved.
   </footer>
 
   <script>
-    const welcomeScreen = document.getElementById('welcomeScreen');
-    const navLinks = document.getElementById('navLinks');
-    const menuBtn = document.getElementById('menuBtn');
-    const particles = document.getElementById('particles');
-    const year = document.getElementById('year');
-
-    year.textContent = new Date().getFullYear();
-
-    menuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      menuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("welcomeScreen").classList.add("hide");
+      }, 2300);
     });
 
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.textContent = '☰';
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    menuToggle.addEventListener("click", () => navMenu.classList.toggle("open"));
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", () => navMenu.classList.remove("open"));
+    });
+
+    const slides = document.querySelectorAll(".slide");
+    const dotsWrap = document.getElementById("dots");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+    let currentSlide = 0;
+    let slideInterval;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dot.addEventListener("click", () => {
+        showSlide(i);
+        resetInterval();
       });
+      dotsWrap.appendChild(dot);
     });
 
-    setTimeout(() => {
-      welcomeScreen.classList.add('hidden');
-      document.body.style.overflowY = 'auto';
-    }, 3300);
-
-    document.body.style.overflowY = 'hidden';
-
-    function createParticles() {
-      const count = 24;
-      for (let i = 0; i < count; i++) {
-        const span = document.createElement('span');
-        span.style.left = Math.random() * 100 + 'vw';
-        span.style.animationDuration = (12 + Math.random() * 16) + 's';
-        span.style.animationDelay = (-Math.random() * 16) + 's';
-        span.style.width = span.style.height = (4 + Math.random() * 8) + 'px';
-        particles.appendChild(span);
-      }
+    function getDots(){
+      return document.querySelectorAll(".dot");
     }
-    createParticles();
 
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
+    function showSlide(index){
+      const dots = getDots();
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === index);
+        if(dots[i]) dots[i].classList.toggle("active", i === index);
+      });
+      currentSlide = index;
+    }
+
+    function nextSlide(){
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide(){
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function resetInterval(){
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 4200);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      resetInterval();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      resetInterval();
+    });
+
+    slideInterval = setInterval(nextSlide, 4200);
+
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+        if(entry.isIntersecting){
+          entry.target.classList.add("active");
         }
       });
     }, { threshold: 0.12 });
-    revealElements.forEach(el => revealObserver.observe(el));
 
-    const counters = document.querySelectorAll('[data-counter]');
-    const counterObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const end = +el.dataset.counter;
-        let current = 0;
-        const step = Math.max(1, Math.ceil(end / 60));
-        const timer = setInterval(() => {
-          current += step;
-          if (current >= end) {
-            current = end;
-            clearInterval(timer);
-          }
-          el.textContent = current;
-        }, 22);
-        counterObserver.unobserve(el);
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(c => counterObserver.observe(c));
+    reveals.forEach(item => observer.observe(item));
 
-    document.querySelectorAll('.acc-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.parentElement;
-        const parent = item.parentElement;
-        parent.querySelectorAll('.acc-item').forEach(i => {
-          if (i !== item) i.classList.remove('active');
-        });
-        item.classList.toggle('active');
-      });
-    });
-
-    const sections = document.querySelectorAll('section[id], header[id]');
-    const navAnchors = document.querySelectorAll('.nav-links a');
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        const top = section.offsetTop - 130;
-        const height = section.offsetHeight;
-        if (window.scrollY >= top && window.scrollY < top + height) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navAnchors.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-      });
-    });
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
